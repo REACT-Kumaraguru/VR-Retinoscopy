@@ -56,6 +56,10 @@ function Reveal({ children, delay = 0, className = "" }: { children: React.React
   );
 }
 
+function scrollToId(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+}
+
 function CountUp({ to, suffix = "", duration = 2 }: { to: number; suffix?: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
@@ -187,10 +191,10 @@ function Hero() {
 
           <Reveal delay={0.45}>
             <div className="mt-10 flex flex-wrap items-center gap-4">
-              <MagneticButton>
+              <MagneticButton onClick={() => scrollToId("product")}>
                 Explore the Simulator <ArrowRight className="size-4" />
               </MagneticButton>
-              <MagneticButton variant="ghost">See How It Works</MagneticButton>
+              <MagneticButton variant="ghost" onClick={() => scrollToId("features")}>See How It Works</MagneticButton>
             </div>
           </Reveal>
         </motion.div>

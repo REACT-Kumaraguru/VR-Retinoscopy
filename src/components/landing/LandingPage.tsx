@@ -77,7 +77,8 @@ function MagneticButton({
   children,
   variant = "primary",
   className = "",
-}: { children: React.ReactNode; variant?: "primary" | "ghost"; className?: string }) {
+  onClick,
+}: { children: React.ReactNode; variant?: "primary" | "ghost"; className?: string; onClick?: () => void }) {
   const ref = useRef<HTMLButtonElement>(null);
   const [pos, setPos] = useState({ x: 0, y: 0 });
   return (
@@ -88,6 +89,7 @@ function MagneticButton({
         setPos({ x: (e.clientX - r.left - r.width / 2) * 0.25, y: (e.clientY - r.top - r.height / 2) * 0.25 });
       }}
       onMouseLeave={() => setPos({ x: 0, y: 0 })}
+      onClick={onClick}
       animate={{ x: pos.x, y: pos.y }}
       transition={{ type: "spring", stiffness: 200, damping: 15 }}
       className={`group relative inline-flex items-center gap-2 rounded-full px-7 py-4 text-sm font-medium tracking-wide transition-colors ${variant === "primary"
@@ -805,7 +807,7 @@ function Contact() {
               Whether you're an institution, educator, or clinician — we'd love to design a pilot with your program.
             </p>
             <div className="mt-10 flex justify-center">
-              <MagneticButton>
+              <MagneticButton onClick={() => { window.location.href = "mailto:info.vrsimulator@gmail.com"; }}>
                 Contact Us <ArrowRight className="size-4" />
               </MagneticButton>
             </div>

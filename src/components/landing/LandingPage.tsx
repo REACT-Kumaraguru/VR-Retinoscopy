@@ -814,7 +814,7 @@ function Contact() {
 
         <div className="mt-24 grid sm:grid-cols-3 gap-6">
           {[
-            { icon: Mail, label: "Email", value: "react@kct.ac.in" },
+            { icon: Mail, label: "Email", value: "info.vrsimulator@gmail.com" },
             { icon: Phone, label: "Phone", value: "+91 90037 93999" },
             { icon: Building2, label: "Institution", value: "Kumaraguru College of Technology" },
           ].map((c) => {

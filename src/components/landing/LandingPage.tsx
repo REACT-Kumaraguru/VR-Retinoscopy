@@ -378,16 +378,28 @@ function Comparison() {
 /*  Product                                                         */
 /* ============================================================== */
 
-const CALLOUTS = [
-  { top: "18%", left: "55%", icon: Headset, label: "Immersive VR Environment", text: "A fully simulated clinical exam room." },
-  { top: "42%", left: "20%", icon: Eye, label: "Realistic Reflex Simulation", text: "Physically accurate red reflex behavior." },
-  { top: "65%", left: "70%", icon: Microscope, label: "Lens Adjustment & Neutralization", text: "Practice the full neutralization workflow." },
-  { top: "82%", left: "30%", icon: Activity, label: "Immediate Feedback", text: "See your accuracy after every case." },
-  { top: "30%", left: "82%", icon: LineChart, label: "Performance Analytics", text: "Longitudinal progress dashboards." },
+const PRACTICE_CALLOUTS = [
+  { top: "18%", left: "55%", icon: Headset, label: "Guided Learning", text: "Guided learning experience for skill development." },
+  { top: "42%", left: "20%", icon: Eye, label: "Refractive Cases", text: "Multiple refractive conditions and difficulty levels." },
+  { top: "65%", left: "70%", icon: Microscope, label: "Unlimited Practice", text: "Unlimited repeat practice to master techniques." },
+  { top: "82%", left: "30%", icon: Activity, label: "Real-Time Feedback", text: "Real-time feedback and assistance during practice." },
+  { top: "30%", left: "82%", icon: LineChart, label: "Build Confidence", text: "Build confidence before clinical patient exposure." },
+];
+
+const ASSESSMENT_CALLOUTS = [
+  { top: "18%", left: "55%", icon: Headset, label: "Independent Exam", text: "Independent examination environment without guidance." },
+  { top: "42%", left: "20%", icon: Eye, label: "No Guidance", text: "No real-time guidance to test true competency." },
+  { top: "65%", left: "70%", icon: Microscope, label: "Objective Evaluation", text: "Objective performance evaluation based on technique." },
+  { top: "82%", left: "30%", icon: Activity, label: "Automated Scoring", text: "Automated scoring and analytics reports." },
+  { top: "30%", left: "82%", icon: LineChart, label: "Detailed Feedback", text: "Detailed feedback for students and instructors." },
 ];
 
 function Product() {
+  const [activeMode, setActiveMode] = useState<"practice" | "assessment">("practice");
   const [active, setActive] = useState(0);
+
+  const currentCallouts = activeMode === "practice" ? PRACTICE_CALLOUTS : ASSESSMENT_CALLOUTS;
+
   return (
     <section id="product" className="relative py-20 overflow-hidden">
       <div className="absolute inset-0 -z-10">
@@ -401,20 +413,61 @@ function Product() {
               The VR Retinoscopy<br />
               <em className="not-italic text-gradient">Training Simulator.</em>
             </h2>
-            <p className="mt-8 text-white/65 text-lg leading-relaxed">
-              A complete virtual clinic built for refraction mastery. Step into a high-fidelity examination room, pick up your retinoscope, and work through real refractive scenarios — guided by data, free from risk.
+
+            {/* Mode Switcher Tabs */}
+            <div className="relative flex gap-1.5 p-1.5 bg-[#0a1b2c] border border-white/10 rounded-2xl mt-8 max-w-md w-full">
+              <button
+                onClick={() => { setActiveMode("practice"); setActive(0); }}
+                className={`relative z-10 flex-1 py-3 text-center text-sm font-semibold tracking-wider uppercase rounded-xl transition-colors duration-300 cursor-pointer ${
+                  activeMode === "practice" ? "text-[#02060A]" : "text-white/60 hover:text-white"
+                }`}
+              >
+                {activeMode === "practice" && (
+                  <motion.div
+                    layoutId="activeModeBackground"
+                    className="absolute inset-0 bg-[var(--cyan-glow)] rounded-xl shadow-[0_0_20px_0_rgba(0,194,209,0.45)]"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+                <span className="relative z-20">Practice Mode</span>
+              </button>
+              <button
+                onClick={() => { setActiveMode("assessment"); setActive(0); }}
+                className={`relative z-10 flex-1 py-3 text-center text-sm font-semibold tracking-wider uppercase rounded-xl transition-colors duration-300 cursor-pointer ${
+                  activeMode === "assessment" ? "text-[#02060A]" : "text-white/60 hover:text-white"
+                }`}
+              >
+                {activeMode === "assessment" && (
+                  <motion.div
+                    layoutId="activeModeBackground"
+                    className="absolute inset-0 bg-[var(--cyan-glow)] rounded-xl shadow-[0_0_20px_0_rgba(0,194,209,0.45)]"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+                <span className="relative z-20">Assessment Mode</span>
+              </button>
+            </div>
+
+            <div className="mt-8 text-xs font-medium uppercase tracking-wider text-[var(--cyan-glow)]/80">
+              {activeMode === "practice" ? "Learn at Your Own Pace" : "Evaluate Clinical Competency"}
+            </div>
+
+            <p className="mt-4 text-white/65 text-lg leading-relaxed">
+              {activeMode === "practice"
+                ? "Designed for skill development, Practice Mode allows students to perform retinoscopy in a guided, low-pressure environment. Users can choose from multiple virtual patient cases with varying refractive conditions and difficulty levels, repeat examinations as often as needed, and receive real-time guidance to understand reflex movements and correct examination techniques."
+                : "Assessment Mode simulates an independent clinical examination where students perform retinoscopy without guidance. The system objectively evaluates performance based on examination technique, accuracy, efficiency, and clinical decision-making, providing detailed reports that help educators track progress and identify areas for improvement."}
             </p>
           </Reveal>
 
           <div className="mt-10 space-y-2">
-            {CALLOUTS.map((c, i) => {
+            {currentCallouts.map((c, i) => {
               const Icon = c.icon;
               const isActive = i === active;
               return (
                 <button
                   key={i}
                   onMouseEnter={() => setActive(i)}
-                  className={`w-full text-left flex items-start gap-4 rounded-2xl p-4 transition-all border ${isActive ? "glass-strong border-[var(--cyan-glow)]/30" : "border-transparent hover:bg-white/[0.03]"
+                  className={`w-full text-left flex items-center gap-4 rounded-2xl p-4 transition-all border ${isActive ? "glass-strong border-[var(--cyan-glow)]/30" : "border-transparent hover:bg-white/[0.03]"
                     }`}
                 >
                   <div className={`size-10 rounded-xl flex items-center justify-center shrink-0 ${isActive ? "bg-[var(--cyan-glow)] text-[#02060A]" : "bg-white/5 text-white/70"}`}>
@@ -422,7 +475,6 @@ function Product() {
                   </div>
                   <div>
                     <div className="text-white font-medium">{c.label}</div>
-                    <div className="text-sm text-white/55 mt-0.5">{c.text}</div>
                   </div>
                 </button>
               );
@@ -434,7 +486,7 @@ function Product() {
           <div className="relative aspect-square rounded-3xl overflow-hidden glass-strong">
             <img src={productVr} alt="VR simulator product" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
             <div className="absolute inset-0 bg-gradient-to-tr from-[#041321]/50 to-transparent" />
-            {CALLOUTS.map((c, i) => (
+            {currentCallouts.map((c, i) => (
               <button
                 key={i}
                 onClick={() => setActive(i)}
@@ -449,14 +501,16 @@ function Product() {
               </button>
             ))}
             <motion.div
-              key={active}
+              key={`${activeMode}-${active}`}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               className="absolute bottom-6 left-6 right-6 glass rounded-2xl p-5"
             >
-              <div className="text-[10px] uppercase tracking-widest text-[var(--cyan-glow)]">Feature {String(active + 1).padStart(2, "0")}</div>
-              <div className="font-display text-2xl text-white mt-1">{CALLOUTS[active].label}</div>
-              <div className="text-sm text-white/65 mt-1">{CALLOUTS[active].text}</div>
+              <div className="text-[10px] uppercase tracking-widest text-[var(--cyan-glow)]">
+                {activeMode === "practice" ? "Practice Highlight" : "Assessment Highlight"} {String(active + 1).padStart(2, "0")}
+              </div>
+              <div className="font-display text-2xl text-white mt-1">{currentCallouts[active].label}</div>
+              <div className="text-sm text-white/65 mt-1">{currentCallouts[active].text}</div>
             </motion.div>
           </div>
         </Reveal>

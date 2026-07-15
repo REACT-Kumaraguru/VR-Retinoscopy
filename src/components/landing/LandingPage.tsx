@@ -20,7 +20,7 @@ import {
   Minus,
   Linkedin,
 } from "lucide-react";
-import heroVr from "@/assets/hero-vr.jpg";
+import heroVr from "@/assets/product-hero.png";
 import productVr from "@/assets/product-vr.jpg";
 import worldMap from "@/assets/world-map.jpg";
 import impactBg from "@/assets/impact-bg.jpg";
@@ -144,12 +144,6 @@ function Nav() {
 /*  Hero                                                            */
 /* ============================================================== */
 
-const HOTSPOTS = [
-  { top: "22%", left: "18%", label: "Realistic Reflex Simulation" },
-  { top: "48%", left: "8%", label: "Lens Neutralization Workflow" },
-  { top: "70%", left: "62%", label: "Performance Analytics" },
-  { top: "30%", left: "72%", label: "Immersive VR Environment" },
-];
 
 function Hero() {
   const { scrollY } = useScroll();
@@ -157,7 +151,7 @@ function Hero() {
   const opacity = useTransform(scrollY, [0, 600], [1, 0]);
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden pt-32 pb-20">
+    <section className="relative min-h-screen flex items-center overflow-hidden pt-24 pb-12">
       {/* ambient bg */}
       <div className="absolute inset-0 -z-10">
         <div className="absolute top-1/4 -left-32 w-[600px] h-[600px] rounded-full bg-[var(--vr-blue)]/20 blur-[140px]" />
@@ -167,7 +161,7 @@ function Hero() {
       </div>
 
       <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-12 gap-12 items-center w-full">
-        <motion.div style={{ y: useTransform(scrollY, [0, 600], [0, -60]) }} className="lg:col-span-6">
+        <motion.div style={{ y: useTransform(scrollY, [0, 600], [0, -60]) }} className="lg:col-span-5">
           <Reveal>
             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-[11px] tracking-[0.25em] text-[var(--cyan-glow)] uppercase">
               <span className="size-1.5 rounded-full bg-[var(--cyan-glow)] animate-pulse" />
@@ -200,28 +194,10 @@ function Hero() {
         </motion.div>
 
         {/* Right visual */}
-        <motion.div style={{ y, opacity }} className="lg:col-span-6 relative">
-          <div className="relative aspect-square rounded-3xl overflow-hidden glass-strong float-slow">
-            <img src={heroVr} alt="VR Retinoscopy headset render" className="absolute inset-0 w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-tr from-[#041321]/60 via-transparent to-[#00A3FF]/10" />
-            {HOTSPOTS.map((h, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 1 + i * 0.2, duration: 0.6 }}
-                className="absolute"
-                style={{ top: h.top, left: h.left }}
-              >
-                <div className="relative">
-                  <div className="ring-pulse" />
-                  <div className="relative size-3 rounded-full bg-[var(--cyan-glow)] glow-cyan" />
-                </div>
-                <div className="absolute left-6 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-md bg-[#02060A]/80 backdrop-blur px-3 py-1.5 text-[11px] text-white border border-[var(--cyan-glow)]/30">
-                  {h.label}
-                </div>
-              </motion.div>
-            ))}
+        <motion.div style={{ y, opacity }} className="lg:col-span-7 relative">
+          <div className="relative aspect-[11/5] rounded-3xl overflow-hidden glass-strong float-slow ring-1 ring-white/10 shadow-[0_0_80px_-20px_var(--cyan-glow)]">
+            <img src={heroVr} alt="VR Retinoscopy headset render" className="absolute inset-0 w-full h-full object-cover brightness-125" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#041321]/40 via-transparent to-transparent" />
           </div>
           {/* floating chip */}
           <motion.div
@@ -276,7 +252,7 @@ const STATS = [
 
 function Discover() {
   return (
-    <section id="about" className="light-section relative py-32 overflow-hidden">
+    <section id="about" className="light-section relative py-20 overflow-hidden">
       <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-20 items-center">
         <Reveal>
           <div className="text-[11px] tracking-[0.3em] uppercase text-[#1B6FA8]">The Challenge</div>
@@ -340,7 +316,7 @@ const COMPARISON = [
 
 function Comparison() {
   return (
-    <section className="relative py-32 overflow-hidden">
+    <section className="relative py-20 overflow-hidden">
       <div className="mx-auto max-w-7xl px-6">
         <Reveal>
           <div className="text-center">
@@ -417,7 +393,7 @@ const CALLOUTS = [
 function Product() {
   const [active, setActive] = useState(0);
   return (
-    <section id="product" className="relative py-32 overflow-hidden">
+    <section id="product" className="relative py-20 overflow-hidden">
       <div className="absolute inset-0 -z-10">
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[800px] h-[800px] rounded-full bg-[var(--vr-blue)]/10 blur-[180px]" />
       </div>
@@ -511,7 +487,7 @@ const FEATURES = [
 
 function Features() {
   return (
-    <section id="features" className="relative py-32">
+    <section id="features" className="relative py-20">
       <div className="mx-auto max-w-7xl px-6">
         <Reveal>
           <div className="max-w-3xl">
@@ -561,7 +537,7 @@ function Features() {
 
 function VisionMission() {
   return (
-    <section id="vision" className="light-section relative py-32 overflow-hidden">
+    <section id="vision" className="light-section relative py-20 overflow-hidden">
       <svg className="absolute inset-0 w-full h-full opacity-30 pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
         <motion.path
           d="M0,50 Q25,20 50,50 T100,50"
@@ -604,7 +580,7 @@ function VisionMission() {
 
 function Impact() {
   return (
-    <section id="impact" className="relative py-40 overflow-hidden">
+    <section id="impact" className="relative py-24 overflow-hidden">
       <div className="absolute inset-0 -z-10">
         <img src={impactBg} alt="" className="w-full h-full object-cover opacity-40" loading="lazy" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#041321] via-[#041321]/70 to-[#041321]" />
@@ -656,7 +632,7 @@ const FAQS = [
 function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" className="relative py-32">
+    <section id="faq" className="relative py-20">
       <div className="mx-auto max-w-5xl px-6">
         <Reveal>
           <div className="text-center mb-20">
@@ -734,7 +710,7 @@ const TEAM_MEMBERS = [
 
 function Team() {
   return (
-    <section id="teams" className="relative py-32">
+    <section id="teams" className="relative py-20">
       <div className="mx-auto max-w-7xl px-6">
         <Reveal>
           <div className="flex items-end justify-between flex-wrap gap-6 mb-16">
@@ -795,7 +771,7 @@ function Team() {
 
 function Contact() {
   return (
-    <section id="contact" className="relative pt-32 pb-12 overflow-hidden">
+    <section id="contact" className="relative pt-20 pb-12 overflow-hidden">
       <div className="absolute inset-0 -z-10">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] rounded-full bg-[var(--vr-blue)]/15 blur-[160px]" />
       </div>

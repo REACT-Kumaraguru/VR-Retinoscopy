@@ -21,7 +21,7 @@ import {
   Linkedin,
 } from "lucide-react";
 import heroVr from "@/assets/product-hero.png";
-import productVr from "@/assets/product-vr.jpg";
+import productHero1 from "@/assets/product-hero1.png";
 import worldMap from "@/assets/world-map.jpg";
 import impactBg from "@/assets/impact-bg.jpg";
 import brathikanPhoto from "@/assets/brathikan.jpeg";
@@ -483,35 +483,37 @@ function Product() {
         </div>
 
         <Reveal delay={0.2} className="lg:col-span-7">
-          <div className="relative aspect-square rounded-3xl overflow-hidden glass-strong">
-            <img src={productVr} alt="VR simulator product" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-            <div className="absolute inset-0 bg-gradient-to-tr from-[#041321]/50 to-transparent" />
-            {currentCallouts.map((c, i) => (
-              <button
-                key={i}
-                onClick={() => setActive(i)}
-                onMouseEnter={() => setActive(i)}
-                className="absolute"
-                style={{ top: c.top, left: c.left }}
+          <div className="relative aspect-[4/3] rounded-3xl overflow-hidden glass-strong flex items-center justify-center">
+            <div className="relative w-[70%] h-[70%] rounded-2xl overflow-hidden">
+              <img src={productHero1} alt="VR simulator product" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+              <div className="absolute inset-0 bg-gradient-to-tr from-[#041321]/50 to-transparent" />
+              {currentCallouts.map((c, i) => (
+                <button
+                  key={i}
+                  onClick={() => setActive(i)}
+                  onMouseEnter={() => setActive(i)}
+                  className="absolute"
+                  style={{ top: c.top, left: c.left }}
+                >
+                  <div className="relative">
+                    {active === i && <div className="ring-pulse" />}
+                    <div className={`relative size-3 rounded-full transition-all ${active === i ? "bg-[var(--cyan-glow)] glow-cyan scale-150" : "bg-white/60"}`} />
+                  </div>
+                </button>
+              ))}
+              <motion.div
+                key={`${activeMode}-${active}`}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="absolute bottom-6 left-6 right-6 glass rounded-2xl p-5"
               >
-                <div className="relative">
-                  {active === i && <div className="ring-pulse" />}
-                  <div className={`relative size-3 rounded-full transition-all ${active === i ? "bg-[var(--cyan-glow)] glow-cyan scale-150" : "bg-white/60"}`} />
+                <div className="text-[10px] uppercase tracking-widest text-[var(--cyan-glow)]">
+                  {activeMode === "practice" ? "Practice Highlight" : "Assessment Highlight"} {String(active + 1).padStart(2, "0")}
                 </div>
-              </button>
-            ))}
-            <motion.div
-              key={`${activeMode}-${active}`}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="absolute bottom-6 left-6 right-6 glass rounded-2xl p-5"
-            >
-              <div className="text-[10px] uppercase tracking-widest text-[var(--cyan-glow)]">
-                {activeMode === "practice" ? "Practice Highlight" : "Assessment Highlight"} {String(active + 1).padStart(2, "0")}
-              </div>
-              <div className="font-display text-2xl text-white mt-1">{currentCallouts[active].label}</div>
-              <div className="text-sm text-white/65 mt-1">{currentCallouts[active].text}</div>
-            </motion.div>
+                <div className="font-display text-2xl text-white mt-1">{currentCallouts[active].label}</div>
+                <div className="text-sm text-white/65 mt-1">{currentCallouts[active].text}</div>
+              </motion.div>
+            </div>
           </div>
         </Reveal>
       </div>

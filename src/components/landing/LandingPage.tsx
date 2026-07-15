@@ -147,7 +147,7 @@ function Nav() {
 
 function Hero() {
   const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 800], [0, 160]);
+  const y = useTransform(scrollY, [0, 800], [-50, -110]);
   const opacity = useTransform(scrollY, [0, 600], [1, 0]);
 
   return (
@@ -194,21 +194,17 @@ function Hero() {
         </motion.div>
 
         {/* Right visual */}
-        <motion.div style={{ y, opacity }} className="lg:col-span-7 relative">
-          <div className="relative aspect-[11/5] rounded-3xl overflow-hidden glass-strong float-slow ring-1 ring-white/10 shadow-[0_0_80px_-20px_var(--cyan-glow)]">
-            <img src={heroVr} alt="VR Retinoscopy headset render" className="absolute inset-0 w-full h-full object-cover brightness-125" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#041321]/40 via-transparent to-transparent" />
-          </div>
-          {/* floating chip */}
+        <motion.div style={{ y, opacity }} className="lg:col-span-7 relative flex items-center justify-center">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.4 }}
-            className="absolute -bottom-6 -left-6 glass rounded-2xl p-4 w-56"
+            initial={{ opacity: 0, scale: 0.95, y: 30 }}
+            animate={{ opacity: 1, scale: 1, y: -100 }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
+            className="relative w-full flex items-center justify-center"
           >
-            <div className="text-[10px] uppercase tracking-widest text-[var(--cyan-glow)]">Live Session</div>
-            <div className="mt-1 font-display text-2xl text-white">+22%</div>
-            <div className="text-xs text-white/60">accuracy this week</div>
+            <div className="float-slow relative w-full aspect-[16/10] rounded-3xl overflow-hidden glass-strong ring-1 ring-white/10 shadow-[0_0_80px_-20px_var(--cyan-glow)] flex items-center justify-center p-6 md:p-8">
+              <img src={heroVr} alt="VR Retinoscopy headset render" className="w-full h-full object-contain brightness-110 drop-shadow-[0_15px_30px_rgba(0,194,209,0.25)]" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#041321]/40 via-transparent to-transparent pointer-events-none" />
+            </div>
           </motion.div>
         </motion.div>
       </div>

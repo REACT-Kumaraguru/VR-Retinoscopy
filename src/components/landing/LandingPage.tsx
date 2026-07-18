@@ -19,6 +19,7 @@ import {
   Plus,
   Minus,
   Linkedin,
+  Play,
 } from "lucide-react";
 import heroVr from "@/assets/product-hero.png";
 import productHero1 from "@/assets/product-hero1.png";
@@ -140,7 +141,7 @@ function MagneticButton({
 /*  Nav                                                             */
 /* ============================================================== */
 
-type PageKey = "about" | "product" | "team" | "faq";
+type PageKey = "Home" | "product" | "team" | "faq";
 
 function Nav({ activePage, setActivePage }: { activePage: PageKey; setActivePage: (p: PageKey) => void }) {
   const [scrolled, setScrolled] = useState(false);
@@ -150,7 +151,7 @@ function Nav({ activePage, setActivePage }: { activePage: PageKey; setActivePage
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   const links: { label: string; key: PageKey | "contact" }[] = [
-    { label: "About", key: "about" },
+    { label: "Home", key: "Home" },
     { label: "Product", key: "product" },
     { label: "Team", key: "team" },
     { label: "FAQ", key: "faq" },
@@ -162,7 +163,7 @@ function Nav({ activePage, setActivePage }: { activePage: PageKey; setActivePage
       style={{ borderBottom: '1px solid #2F2F2F' }}
     >
       <div className="mx-auto max-w-7xl px-6 flex items-center justify-between relative">
-        <button onClick={() => { setActivePage("about"); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="flex items-center gap-2 text-foreground">
+        <button onClick={() => { setActivePage("Home"); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="flex items-center gap-2 text-foreground">
           <div className="size-8 rounded-md bg-gradient-to-br from-[var(--cyan-glow)] to-[var(--vr-blue)] flex items-center justify-center">
             <Eye className="size-4 text-white" />
           </div>
@@ -249,7 +250,7 @@ function Hero({ onNavigateProduct }: { onNavigateProduct: (section: "product" | 
                 Explore the Simulator <ArrowRight className="size-4" />
               </MagneticButton>
               <MagneticButton variant="ghost" onClick={() => onNavigateProduct("features")}>
-                See How It Works
+                Main Features
               </MagneticButton>
             </div>
           </Reveal>
@@ -318,7 +319,7 @@ const STATS = [
 
 function Discover() {
   return (
-    <section id="about" className="light-section relative py-12 overflow-hidden" style={{ borderBottom: '1px solid #A8A8A8' }}>
+    <section id="Home" className="light-section relative py-12 overflow-hidden" style={{ borderBottom: '1px solid #A8A8A8' }}>
       <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-14 items-center">
         <Reveal>
           <div className="text-[11px] tracking-[0.3em] uppercase text-[var(--vr-blue)]">
@@ -565,7 +566,7 @@ function Product() {
         <div className="lg:col-span-5">
           <Reveal>
             <div className="text-[11px] tracking-[0.3em] uppercase text-[var(--cyan-glow)]">
-              The Platform
+              The Product
             </div>
             <h2 className="font-display mt-4 text-[clamp(2rem,4vw,3.2rem)] leading-[1.05] text-foreground">
               The VR Retinoscopy
@@ -700,6 +701,33 @@ function Product() {
               </motion.div>
             </div>
           </div>
+
+          {/* CTA — See How It Works */}
+          <motion.a
+            href="https://youtu.be/CegyC1WRC_I"
+            target="_blank"
+            rel="noopener noreferrer"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.35, duration: 0.7 }}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            className="mt-5 flex items-center gap-4 rounded-2xl border border-[var(--cyan-glow)]/30 bg-[var(--cyan-glow)]/5 px-6 py-4 group transition-all duration-300 hover:border-[var(--cyan-glow)]/70 hover:bg-[var(--cyan-glow)]/10 cursor-pointer"
+          >
+            {/* Play ring */}
+            <div className="relative shrink-0 size-11 rounded-full border border-[var(--cyan-glow)]/40 bg-[var(--cyan-glow)]/10 flex items-center justify-center group-hover:bg-[var(--cyan-glow)]/20 transition-colors duration-300">
+              <div className="absolute inset-0 rounded-full bg-[var(--cyan-glow)]/10 blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <Play className="relative size-4 text-[var(--cyan-glow)] fill-[var(--cyan-glow)] translate-x-px" />
+            </div>
+            {/* Text */}
+            <div className="flex-1 min-w-0">
+              <div className="text-foreground font-medium text-sm tracking-wide">See How It Works</div>
+              <div className="text-[11px] text-muted-foreground mt-0.5 tracking-wider uppercase">Watch the demo</div>
+            </div>
+            {/* Arrow */}
+            <ArrowRight className="size-4 text-[var(--cyan-glow)] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+          </motion.a>
         </Reveal>
       </div>
     </section>
@@ -1183,19 +1211,21 @@ function Contact() {
 /* ============================================================== */
 
 export default function LandingPage() {
-  const [activePage, setActivePage] = useState<PageKey>("about");
+  const [activePage, setActivePage] = useState<PageKey>("Home");
 
   return (
     <main className="bg-background text-foreground min-h-screen">
       <Nav activePage={activePage} setActivePage={setActivePage} />
 
-      {activePage === "about" && (
+      {activePage === "Home" && (
         <>
           <Hero onNavigateProduct={(section) => {
             setActivePage("product");
             window.scrollTo({ top: 0, behavior: "smooth" });
             setTimeout(() => scrollToId(section), 100);
           }} />
+          <VisionMission />
+          <Impact />
           <Discover />
           <Comparison />
         </>
@@ -1206,8 +1236,6 @@ export default function LandingPage() {
           <div className="pt-24" />
           <Product />
           <Features />
-          <VisionMission />
-          <Impact />
         </>
       )}
 

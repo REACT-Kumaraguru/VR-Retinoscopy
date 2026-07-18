@@ -5,9 +5,16 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "VR Retinoscopy Training Simulator — The Future of Ophthalmology Education" },
-      { name: "description", content: "An immersive VR platform that lets ophthalmology residents practice retinoscopy with unlimited, realistic cases — building confidence and reducing preventable blindness." },
+      {
+        name: "description",
+        content:
+          "An immersive VR platform that lets ophthalmology residents practice retinoscopy with unlimited, realistic cases — building confidence and reducing preventable blindness.",
+      },
       { property: "og:title", content: "VR Retinoscopy Training Simulator" },
-      { property: "og:description", content: "Train smarter. Diagnose confidently. Transform eye care." },
+      {
+        property: "og:description",
+        content: "Train smarter. Diagnose confidently. Transform eye care.",
+      },
       { property: "og:type", content: "website" },
     ],
   }),

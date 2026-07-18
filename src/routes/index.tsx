@@ -4,7 +4,7 @@ import LandingPage from "@/components/landing/LandingPage";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "VR Retinoscopy Training Simulator — The Future of Ophthalmology Education" },
+      { title: "VR Retinoscopy Training Simulator" },
       {
         name: "description",
         content:

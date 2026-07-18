@@ -140,7 +140,7 @@ function MagneticButton({
 /*  Nav                                                             */
 /* ============================================================== */
 
-type PageKey = "about" | "product" | "teams" | "faq";
+type PageKey = "about" | "product" | "team" | "faq";
 
 function Nav({ activePage, setActivePage }: { activePage: PageKey; setActivePage: (p: PageKey) => void }) {
   const [scrolled, setScrolled] = useState(false);
@@ -152,7 +152,7 @@ function Nav({ activePage, setActivePage }: { activePage: PageKey; setActivePage
   const links: { label: string; key: PageKey | "contact" }[] = [
     { label: "About", key: "about" },
     { label: "Product", key: "product" },
-    { label: "Teams", key: "teams" },
+    { label: "Team", key: "team" },
     { label: "FAQ", key: "faq" },
     { label: "Contact Us", key: "contact" },
   ];
@@ -1037,7 +1037,7 @@ const TEAM_MEMBERS = [
 
 function Team() {
   return (
-    <section id="teams" className="relative py-12" style={{ borderBottom: '1px solid #2F2F2F' }}>
+    <section id="team" className="relative py-12" style={{ borderBottom: '1px solid #2F2F2F' }}>
       <div className="mx-auto max-w-7xl px-6">
         <Reveal>
           <div className="flex items-end justify-between flex-wrap gap-4 mb-10">
@@ -1211,7 +1211,7 @@ export default function LandingPage() {
         </>
       )}
 
-      {activePage === "teams" && (
+      {activePage === "team" && (
         <>
           <div className="pt-24" />
           <Team />

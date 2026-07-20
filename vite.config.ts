@@ -12,4 +12,9 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Outside the Lovable sandbox, nitro is skipped by default (zero-config build), which
+  // produces a client-only bundle Vercel can't route. Force the vercel preset so `vite build`
+  // emits a proper .vercel/output build. Ignored inside the Lovable sandbox, which always
+  // targets cloudflare-module regardless of this setting.
+  nitro: { preset: "vercel" },
 });
